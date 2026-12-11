@@ -60,3 +60,32 @@ No AI implementation failure was confirmed in the API integration tests. Live Fi
 ## Assessment summary
 
 Observed AI implementation defects were corrected and verified with the commands above. The Playwright tests pass when run against the correctly started exercise server. GitHub Actions and external deployments have not been run remotely. No credentials, test results, or LLM outputs have been fabricated.
+
+## Independent website extension — observed corrections
+
+### AIF-006 — Untyped cached Mongoose model created incompatible overloads
+
+- **Original prompt:** Give each Exercise its own frontend, API and database.
+- **Faulty output:** `mongoose.models.Exercise00Post ?? mongoose.model(...)` combined an untyped cached model with an inferred model; TypeScript reported TS2349 on `find()` and `create()`. The same pattern appeared in the new Exercise 02 and 03 APIs.
+- **Root cause:** The two sides of the union exposed incompatible generic overloads.
+- **Verified fix:** Explicit record types, typed schemas and `Model<Record>` cache types align both sides. Typecheck passed afterward.
+- **Verification:** `npm run typecheck` passed for all ten workspaces; `npm test` passed 21 tests.
+- **Related change:** Independent exercise API implementation commits.
+
+### AIF-007 — New frontend compiler settings emitted files beside source
+
+- **Original prompt:** Build independent React frontends under each exercise folder.
+- **Faulty output:** New frontend tsconfig files omitted `noEmit`, so `tsc -b` created `main.js`, `main.js.map` and `main.d.ts` in `src`.
+- **Root cause:** Shared compiler defaults allow emit and the frontend had no explicit override.
+- **Verified fix:** Enabled `noEmit` in all added frontend configs and removed only the generated files from the new source directories.
+- **Verification:** `npm run build` passed and Vite builds the TypeScript entrypoints.
+- **Related change:** Independent frontend workspace configuration commits.
+
+### AIF-008 — Audit dashboard resolved the workspace relative to the launch directory
+
+- **Original prompt:** Run the real workspace audits from a separate Exercise 02 API.
+- **Faulty output:** Launching the compiled API from the repository root computed an incorrect workspace; the audit returned ENOENT for `Exercise00/web/src`.
+- **Root cause:** The fallback assumed the current working directory was always the API package directory.
+- **Verified fix:** Discover the root using module-relative and current-directory candidates, validate the expected source path, and handle empty workspace variables.
+- **Verification:** The real audit API test passed; the browser clicked Run workspace audit and displayed its actual result.
+- **Related change:** Exercise 02 web/API workspace implementation commit.

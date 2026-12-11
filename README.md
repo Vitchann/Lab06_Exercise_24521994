@@ -1,34 +1,36 @@
-# Lab 6 — Verified Media and Developer QA
+# Lab 6 - Four Full-Stack Websites
 
-An educational full-stack project covering a React frontend, secure media API, custom MCP tools, and automated QA. Demo mode and automated checks work without production credentials.
+Each Exercise has its own React frontend, Express backend and isolated MongoDB database. The demo screens run without production credentials.
 
-Exercises 00 and 01 form the application stack: frontend, backend API, and MongoDB persistence. Exercises 02 and 03 add the MCP/QA tools and repository governance required by the lab; they are not separate user-facing apps.
-
-![Exercise 00 evidence feed](Exercise00/screenshots/evidence-feed.png)
-
-## Exercises
-
-- **Exercise 00 — Frontend:** React 19, Vite, strict TypeScript, Firebase modular auth, accessible forms, validated feed data, Pusher deltas, and direct media uploads. [Report](Exercise00/REPORT.md) · [Sign-in screen](Exercise00/screenshots/sign-in-dialog.png) · [Mobile screen](Exercise00/screenshots/feed-mobile.png)
-- **Exercise 01 — Backend:** Express 5, Mongoose 8, Firebase token checks, Cloudinary signing and asset verification, post APIs, and health checks. [Report](Exercise01/REPORT.md)
-- **Exercise 02 — MCP and QA agent:** Read-only security/accessibility tools and a bounded ToolLoopAgent with human approval for patches. [Report](Exercise02/REPORT.md)
-- **Exercise 03 — Governance:** CI gates, setup and deployment guides, security audit, and career readiness. [Report](Exercise03/REPORT.md)
-
-The cross-exercise summary is in [FINAL_REPORT.md](FINAL_REPORT.md). Implementation status is recorded in each `TASK_DECOMPOSITION.md`.
-
-The project-level AI implementation assessment is in [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md).
+![Community feed](Exercise00/screenshots/evidence-feed.png)
 
 ## Run locally
 
-Requirements: Node.js 22.12+ and npm 10+.
+Use Node.js 22.12+ and npm 10+.
 
 ```bash
 npm ci
-npm run dev
+npm run dev:ex00
 ```
 
-The web app runs on port 5173 and the API on port 4000. Without credentials, the feed uses labeled demo data. Authenticated uploads and persistent posts require the services listed in [Exercise03/docs/ENV_SETUP.md](Exercise03/docs/ENV_SETUP.md).
+Run one website using `npm run dev:ex01`, `npm run dev:ex02` or `npm run dev:ex03`. Use `npm run dev:all` to launch all four.
 
-## Verify
+| Exercise | Frontend port | API port | MongoDB database | Report |
+|---|---:|---:|---|---|
+| 00 - Community feed | 5173 | 4000 | lab06_exercise00 | [Report](Exercise00/REPORT.md) |
+| 01 - Secure media | 5181 | 4100 | lab06_exercise01 | [Report](Exercise01/REPORT.md) |
+| 02 - QA workbench | 5182 | 4200 | lab06_exercise02 | [Report](Exercise02/REPORT.md) |
+| 03 - Verification desk | 5183 | 4300 | lab06_exercise03 | [Report](Exercise03/REPORT.md) |
+
+Each Exercise owns `web/`, `api/`, `screenshots/`, `REPORT.md`, `TASK_DECOMPOSITION.md` and `PROJECT_RULE.md`. Exercise 02 additionally owns the MCP server and QA agent.
+
+## Configuration
+
+Copy each required `.env.example` to `.env` inside that package. Server credentials stay in `api/.env`; public Firebase client configuration belongs in `web/.env`. The frontend uses Vite's same-origin API proxy locally. [Environment setup](Exercise03/docs/ENV_SETUP.md) describes the external services.
+
+MongoDB database names isolate exercise data even when the same cluster URI is used. Without credentials, media mutations explain the missing configuration and audit runs are marked as not persisted.
+
+## Verification
 
 ```bash
 npm run typecheck
@@ -38,21 +40,22 @@ npm run test:e2e
 npm run build
 ```
 
-## Architecture
+## Reports and UI captures
 
-| Path | Purpose |
-|---|---|
-| `Exercise00/web` | React and Vite frontend |
-| `Exercise01/api` | Express API and MongoDB models |
-| `Exercise02/mcp-audit-server` | MCP stdio server and audit tools |
-| `Exercise02/qa-agent` | ToolLoopAgent and approval-gated patch workflow |
-| `Exercise03/docs` | Environment, deployment, and career guides |
+- [Final report - Word](FINAL_REPORT.docx)
+- [Final report - Markdown](FINAL_REPORT.md)
+- [AI failure audit](AI_FAILURE_AUDIT.md)
+- [Exercise 00 desktop UI](Exercise00/screenshots/evidence-feed.png)
+- [Exercise 00 sign-in UI](Exercise00/screenshots/sign-in-dialog.png)
+- [Exercise 00 mobile UI](Exercise00/screenshots/feed-mobile.png)
+- [Exercise 01 UI](Exercise01/screenshots/media-api-dashboard.png)
+- [Exercise 02 UI](Exercise02/screenshots/qa-workbench.png)
+- [Exercise 03 UI](Exercise03/screenshots/verification-dashboard.png)
 
-Vercel configuration serves the SPA and exposes the Express API through a serverless entry point. MCP stdio and browser automation are local developer tools.
+All captures are separate screenshots of the running frontend. See the reports for credential-dependent limitations and actual verification results.
 
-## Current limitations
+## Deployment and security
 
-- Live Firebase, MongoDB, Cloudinary, Pusher, and LLM integrations need owner-supplied credentials; none are included.
-- `npm audit --omit=dev` reports two critical vulnerabilities in the MongoDB driver required by the lab-mandated Mongoose 8. See [the security audit](Exercise03/SECURITY_AUDIT.md). Production deployment should wait for a compatible patched dependency.
-- Unit and API tests pass. Both Playwright UI tests pass locally when Vite is already running on the configured test port; remote CI has not been run.
-- No external deployment has been performed.
+The existing root Vercel configuration describes the original frontend/API deployment. Four separate Vercel projects require per-exercise configuration; see [deployment guide](Exercise03/docs/DEPLOYMENT.md). MCP tools and workspace scans run locally.
+
+The Mongoose 8 MongoDB driver has two critical dependency findings. See [security audit](Exercise03/SECURITY_AUDIT.md) before production deployment. No remote push or external deployment has been performed.

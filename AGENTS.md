@@ -24,3 +24,7 @@
 ## Pull requests
 - CI gates typecheck, lint, unit/integration tests, Playwright E2E, and build.
 - Describe behavior, security impact, checks actually run, and any credential-dependent limitations.
+
+## Independent exercise extension
+
+Every `ExerciseXX` now contains `web/` and `api/`. Use `npm run dev:ex00`, `npm run dev:ex01`, `npm run dev:ex02`, and `npm run dev:ex03`, or `npm run dev:all`. Default frontend/API port pairs are 5173/4000, 5181/4100, 5182/4200, and 5183/4300. Each API has its own environment file and MongoDB database. The original MCP server and QA agent remain under Exercise02.

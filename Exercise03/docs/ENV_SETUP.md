@@ -69,3 +69,13 @@ No real credentials are included in this repository. The frontend and API remain
 ## Vercel environment variables
 
 Set Web `VITE_*` variables for the Production/Preview environments as needed. Set API-only variables (`MONGODB_URI`, Firebase service account fields, Cloudinary API secret, Pusher secret) as server environment variables without a `VITE_` prefix. Use separate development, preview, and production credentials. After changing build-time `VITE_*` variables, redeploy so Vite rebuilds the client.
+
+## Four independent websites
+
+Each Exercise now owns `web/` and `api/`. From the repository root, use `npm run dev:ex00`, `npm run dev:ex01`, `npm run dev:ex02`, or `npm run dev:ex03`. `npm run dev:all` launches all four. Frontend/API ports are 5173/4000, 5181/4100, 5182/4200, and 5183/4300 respectively.
+
+Each API reads its own `api/.env` when started through its workspace script. Use the same MongoDB Atlas cluster URI if desired: database names are explicitly isolated as `lab06_exercise00`, `lab06_exercise01`, `lab06_exercise02`, and `lab06_exercise03`. Never put a MongoDB URI in frontend variables. MongoDB databases/collections are created on the first successful authenticated write; do not claim they exist before that write is verified.
+
+Exercise 00 and 01 each require their own Firebase Admin/Cloudinary configuration for live uploads and their public Firebase configuration in `web/.env`. Keep `VITE_API_BASE_URL` and `VITE_MEDIA_API_BASE_URL` blank for same-origin local proxying. Pusher channels should use distinct applications if both exercises run against live services to avoid mixing feeds.
+
+Exercise 02 scans only the local project workspace and stores audit counts when MongoDB is configured. `LAB06_WORKSPACE` may be an absolute project path; when blank, the API discovers the repository root. Exercise 03 uses a server-only `VERIFICATION_WRITE_TOKEN`; its operator enters that token in the password field per write. Do not store it in a Vite variable or browser storage. Without MongoDB, audit runs remain explicitly unpersisted and verification writes explain the missing service.

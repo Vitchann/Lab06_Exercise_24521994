@@ -44,3 +44,9 @@ Open `/`, refresh a nested SPA route, request `/api/health`, and load `/api/v2/p
 - **Local MCP browser launch fails:** install Playwright Chromium with `npx playwright install chromium`; DevTools MCP also requires a supported Chrome/Chromium runtime.
 
 No production deployment has been performed. Add credentials and verify the preview before creating a production deployment.
+
+## Independent exercise deployment scope
+
+The root Vercel adapter is the original Exercise 01 API paired with the Exercise 00 frontend. It does not publish four sites. Local independent websites are now runnable with the commands in README. A production rollout should use distinct projects and API origins for each website, with database credentials isolated per project. Exercise 02's workspace audit API requires access to the local source tree and remains a local service alongside MCP; do not deploy it as an unrestricted public scanning endpoint.
+
+For the four-site extension, only local builds and browser behavior have been verified. No four-project Vercel rollout has been configured or executed. The root configuration remains a single-site baseline. Resolve the MongoDB driver security findings and verify credential-backed flows before publishing any production site.
