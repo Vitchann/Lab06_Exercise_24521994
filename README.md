@@ -3,7 +3,7 @@
 An educational React 19 + TypeScript application, Express media API, Custom MCP audit server, and bounded QA agent. It supports credential-free demo mode and can be configured for Firebase, MongoDB, Cloudinary, Pusher, and an LLM provider.
 
 ## Requirements
-- Node.js 20 or newer and npm 10 or newer.
+- Node.js 22.12 or newer and npm 10 or newer.
 - Copy the relevant `.env.example` files to `.env` only when configuring real services.
 
 ## Run locally
@@ -23,9 +23,9 @@ npm run build
 ```
 
 ## Documentation
-- [Environment setup](docs/ENV_SETUP.md)
-- [Deployment preparation](docs/DEPLOYMENT.md)
-- [Skills and interview readiness](docs/CAREER_READINESS.md)
+- [Environment setup](Exercise03/docs/ENV_SETUP.md)
+- [Deployment preparation](Exercise03/docs/DEPLOYMENT.md)
+- [Skills and interview readiness](Exercise03/docs/CAREER_READINESS.md)
 - [AI failure audit](AI_FAILURE_AUDIT.md)
 
 See [AGENTS.md](AGENTS.md) for repository constraints. Real service integrations require credentials listed in the environment guide; no credentials are stored here.

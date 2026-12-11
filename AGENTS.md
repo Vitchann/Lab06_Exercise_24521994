@@ -1,16 +1,16 @@
 # Repository Guide
 
 ## Stack and layout
-- `apps/web`: React 19, Vite, TypeScript strict, Firebase modular auth, Zod, Pusher.
-- `apps/api`: Express 5, Mongoose 8, Firebase Admin, Cloudinary signed direct uploads.
-- `packages/mcp-audit-server`: MCP v2 stdio server and read-only audits.
-- `packages/qa-agent`: bounded ToolLoopAgent integration; no autonomous file writes.
+- `Exercise00/web`: React 19, Vite, TypeScript strict, Firebase modular auth, Zod, Pusher.
+- `Exercise01/api`: Express 5, Mongoose 8, Firebase Admin, Cloudinary signed direct uploads.
+- `Exercise02/mcp-audit-server`: MCP v2 stdio server and read-only audits.
+- `Exercise02/qa-agent`: bounded ToolLoopAgent integration; no autonomous file writes.
 
 ## Setup and commands
-- Install: `npm ci` (Node.js 20+).
+- Install: `npm ci` (Node.js 22.12+).
 - Local apps: `npm run dev`; web only: `npm run dev:web`; API only: `npm run dev:api`.
 - Typecheck, lint, unit tests, E2E, production build: `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:e2e`, `npm run build`.
-- Environment setup: `docs/ENV_SETUP.md`; deployment: `docs/DEPLOYMENT.md`.
+- Environment setup: `Exercise03/docs/ENV_SETUP.md`; deployment: `Exercise03/docs/DEPLOYMENT.md`.
 
 ## Engineering rules
 - Validate untrusted data with Zod; do not use `any`.

@@ -1,8 +1,0 @@
-{
-  "name": "@lab06/qa-agent",
-  "private": true,
-  "type": "module",
-  "scripts": { "start": "tsx src/index.ts", "typecheck": "tsc --noEmit -p tsconfig.json" },
-  "dependencies": { "ai": "^7.1.4", "@ai-sdk/anthropic": "^3.0.15", "zod": "^4.1.13" },
-  "devDependencies": { "@types/node": "^24.10.1", "tsx": "^4.20.6" }
-}

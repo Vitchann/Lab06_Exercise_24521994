@@ -2,8 +2,8 @@
   "name": "lab06-agentic-webdev",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
-  "workspaces": ["apps/web", "apps/api", "packages/mcp-audit-server", "packages/qa-agent"],
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["Exercise00/web", "Exercise01/api", "Exercise02/mcp-audit-server", "Exercise02/qa-agent"],
   "scripts": {
     "dev": "concurrently -k -n web,api -c cyan,green \"npm:dev:web\" \"npm:dev:api\"",
     "dev:web": "npm --workspace @lab06/web run dev",
@@ -15,11 +15,13 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "mcp": "npm --workspace @lab06/mcp-audit-server run start",
-    "qa-agent": "npm --workspace @lab06/qa-agent run start"
+    "qa-agent": "npm --workspace @lab06/mcp-audit-server run build && npm --workspace @lab06/qa-agent run start"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
     "@playwright/test": "^1.57.0",
+    "@playwright/mcp": "^0.0.87",
+    "chrome-devtools-mcp": "^1.16.0",
     "concurrently": "^9.2.1",
     "eslint": "^9.39.0",
     "globals": "^16.5.0",

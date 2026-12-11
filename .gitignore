@@ -8,5 +8,7 @@ test-results/
 !.env.example
 .vercel/
 .npm-cache/
+.playwright-browsers/
+*.tsbuildinfo
 *.log
 .DS_Store
