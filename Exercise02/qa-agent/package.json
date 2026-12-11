@@ -1,0 +1,8 @@
+{
+  "name": "@lab06/qa-agent",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc -p tsconfig.build.json", "start": "npm run build && node dist/index.js", "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": { "ai": "^7.1.4", "@ai-sdk/anthropic": "^3.0.15", "@ai-sdk/mcp": "^2.0.114", "dotenv": "^17.2.3", "zod": "^4.1.13" },
+  "devDependencies": { "@types/node": "^24.10.1" }
+}
