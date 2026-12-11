@@ -15,14 +15,14 @@ npm run dev:ex00
 
 Run one website using `npm run dev:ex01`, `npm run dev:ex02` or `npm run dev:ex03`. Use `npm run dev:all` to launch all four.
 
-| Exercise | Frontend port | API port | MongoDB database | Report |
-|---|---:|---:|---|---|
-| 00 - Community feed | 5173 | 4000 | lab06_exercise00 | [Report](Exercise00/REPORT.md) |
-| 01 - Secure media | 5181 | 4100 | lab06_exercise01 | [Report](Exercise01/REPORT.md) |
-| 02 - QA workbench | 5182 | 4200 | lab06_exercise02 | [Report](Exercise02/REPORT.md) |
-| 03 - Verification desk | 5183 | 4300 | lab06_exercise03 | [Report](Exercise03/REPORT.md) |
+| Exercise | Frontend port | API port | MongoDB database |
+|---|---:|---:|---|
+| 00 - Community feed | 5173 | 4000 | lab06_exercise00 |
+| 01 - Secure media | 5181 | 4100 | lab06_exercise01 |
+| 02 - QA workbench | 5182 | 4200 | lab06_exercise02 |
+| 03 - Verification desk | 5183 | 4300 | lab06_exercise03 |
 
-Each Exercise owns `web/`, `api/`, `screenshots/`, `REPORT.md`, `TASK_DECOMPOSITION.md` and `PROJECT_RULE.md`. Exercise 02 additionally owns the MCP server and QA agent.
+Each Exercise owns `web/`, `api/`, `screenshots/`, `TASK_DECOMPOSITION.md` and `PROJECT_RULE.md`. Exercise 02 additionally owns the MCP server and QA agent.
 
 ## Configuration
 
@@ -40,10 +40,8 @@ npm run test:e2e
 npm run build
 ```
 
-## Reports and UI captures
+## UI captures
 
-- [Final report - Word](FINAL_REPORT.docx)
-- [Final report - Markdown](FINAL_REPORT.md)
 - [AI failure audit](AI_FAILURE_AUDIT.md)
 - [Exercise 00 desktop UI](Exercise00/screenshots/evidence-feed.png)
 - [Exercise 00 sign-in UI](Exercise00/screenshots/sign-in-dialog.png)
@@ -52,7 +50,7 @@ npm run build
 - [Exercise 02 UI](Exercise02/screenshots/qa-workbench.png)
 - [Exercise 03 UI](Exercise03/screenshots/verification-dashboard.png)
 
-All captures are separate screenshots of the running frontend. See the reports for credential-dependent limitations and actual verification results.
+All captures are separate screenshots of the running frontend. See the environment guide and security audit for service configuration and known limitations.
 
 ## Deployment and security
 

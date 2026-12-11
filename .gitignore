@@ -12,3 +12,8 @@ test-results/
 *.tsbuildinfo
 *.log
 .DS_Store
+
+# Reports stay local and are excluded from publication.
+FINAL_REPORT.*
+**/REPORT.md
+**/prepare_reports.py
