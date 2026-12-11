@@ -10,9 +10,9 @@ Implementation status is summarized below; detailed assignment requirements foll
 | EX03-T01 | Root and package-scoped repository instructions | Completed |
 | EX03-T02 | ESLint, TypeScript, Vitest, and Playwright configuration | Completed |
 | EX03-T03 | Required GitHub Actions checks without production credentials | Implemented; CI not run on GitHub |
-| EX03-T04 | Unit, API integration, and browser E2E coverage | Unit/API passed; E2E assertions passed, local Windows runner did not exit cleanly |
+| EX03-T04 | Unit, API integration, and browser E2E coverage | Unit/API and both local E2E tests passed |
 | EX03-T05 | Environment, Vercel deployment, and career readiness guidance | Completed; deployment not performed |
-| EX03-T06 | Security and AI failure audit records | Completed; observed results only |
+| EX03-T06 | Security and AI failure audit records | Completed; project-level audit is at the repository root |
 
 The status table reports implementation progress. The checklists below preserve the assignment requirements for review; credential-dependent production checks remain deployment checklist items.
 Exercise 3 includes Exercise 3.1 (AGENTS.md and verification CI gates) and Exercise 3.2 (web developer skills for 2026). The PDF also describes Sprint 3 and the live defense; related evidence is included below.
@@ -33,7 +33,7 @@ Exercise 3 includes Exercise 3.1 (AGENTS.md and verification CI gates) and Exerc
 - [ ] Prepare to explain architecture, security decisions, and verification methods during the live defense.
 
 ### Related verification record
-- [ ] Maintain `AI_FAILURE_AUDIT.md` for AI failures actually encountered: prompt, faulty output, root cause, and verified fix/tests. The current record is `Exercise03/AI_FAILURE_AUDIT.md`.
+- [ ] Maintain the root `AI_FAILURE_AUDIT.md` for AI failures actually encountered: prompt, faulty output, root cause, and verified fix/tests.
 - [ ] Keep commits small and descriptive; PRs should state changes, checks run, and known risks or remaining work.
 - [ ] Summarize CI and accessibility results and relevant environment limits for the defense.
 
