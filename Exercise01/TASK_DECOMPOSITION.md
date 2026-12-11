@@ -1,7 +1,18 @@
 # Exercise 1 — Direct Media Storage and Backend APIs
 
 ## Scope
-Lab 6 Exercise 1 covers Exercise 1.1 (storage architecture) and Exercise 1.2 (Express 5 signing API and Multer). Sprint 2 describes end-to-end upload integration. The PDF is the assignment specification; this document only decomposes the work.
+Lab 6 Exercise 1 covers Exercise 1.1 (storage architecture) and Exercise 1.2 (Express 5 signing API and Multer). Sprint 2 describes end-to-end upload integration. Implementation status is summarized here.
+
+## Execution status
+
+| Task ID | Work | Status |
+|---|---|---|
+| EX01-T01 | Express 5 API, configuration, and centralized errors | Completed |
+| EX01-T02 | Mongoose 8 Post schema, indexes, and connection reuse | Completed; dependency audit risk recorded separately |
+| EX01-T03 | Firebase Admin bearer verification and protected signing | Implemented; needs external credentials for live verification |
+| EX01-T04 | Cloudinary direct signed uploads and 5 MB MIME allowlist | Implemented; provider signature has a one-hour provider lifetime |
+| EX01-T05 | Verify stored asset ownership, bytes, format, and URL before persistence | Implemented; needs Cloudinary credentials for live verification |
+| EX01-T06 | GET/POST post APIs, Pusher event, health endpoint, integration tests | Implemented; live MongoDB/Pusher verification needs credentials |
 
 ## Task decomposition
 ### 1.1 — Replace GridFS with direct signed uploads
