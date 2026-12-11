@@ -1,0 +1,31 @@
+# Lab 6 — Verified Media and Developer QA
+
+An educational React 19 + TypeScript application, Express media API, Custom MCP audit server, and bounded QA agent. It supports credential-free demo mode and can be configured for Firebase, MongoDB, Cloudinary, Pusher, and an LLM provider.
+
+## Requirements
+- Node.js 20 or newer and npm 10 or newer.
+- Copy the relevant `.env.example` files to `.env` only when configuring real services.
+
+## Run locally
+```bash
+npm ci
+npm run dev
+```
+The web application runs on Vite's local port and the API on port 4000. Without credentials, the UI uses clearly labeled demo mode and the API remains available for health checks and in-memory demo feed operations.
+
+## Verification
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run test:e2e
+npm run build
+```
+
+## Documentation
+- [Environment setup](docs/ENV_SETUP.md)
+- [Deployment preparation](docs/DEPLOYMENT.md)
+- [Skills and interview readiness](docs/CAREER_READINESS.md)
+- [AI failure audit](AI_FAILURE_AUDIT.md)
+
+See [AGENTS.md](AGENTS.md) for repository constraints. Real service integrations require credentials listed in the environment guide; no credentials are stored here.

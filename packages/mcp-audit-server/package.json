@@ -1,0 +1,8 @@
+{
+  "name": "@lab06/mcp-audit-server",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "tsx src/index.ts", "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": { "@modelcontextprotocol/server": "^2.5.0", "zod": "^4.1.13" },
+  "devDependencies": { "@types/node": "^24.10.1", "tsx": "^4.20.6" }
+}
