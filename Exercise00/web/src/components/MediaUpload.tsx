@@ -5,6 +5,7 @@ import { createPost } from '../lib/api';
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
+const MEDIA_API_BASE = import.meta.env.VITE_MEDIA_API_BASE_URL ?? API_BASE;
 
 type Props = { onCreated: (id: string) => void };
 
@@ -24,7 +25,7 @@ export function MediaUpload({ onCreated }: Props) {
     setBusy(true); setProgress(0); setMessage('');
     try {
       const token = await user.getIdToken();
-      const signResponse = await fetch(`${API_BASE}/api/v2/media/sign`, {
+      const signResponse = await fetch(`${MEDIA_API_BASE}/api/v2/media/sign`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ mimeType: file.type, size: file.size }),
       });

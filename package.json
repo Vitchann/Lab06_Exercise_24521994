@@ -1,32 +1,58 @@
-{
-  "name": "lab06-agentic-webdev",
-  "private": true,
-  "type": "module",
-  "engines": { "node": ">=22.12" },
-  "workspaces": ["Exercise00/web", "Exercise01/api", "Exercise02/mcp-audit-server", "Exercise02/qa-agent"],
-  "scripts": {
-    "dev": "concurrently -k -n web,api -c cyan,green \"npm:dev:web\" \"npm:dev:api\"",
-    "dev:web": "npm --workspace @lab06/web run dev",
-    "dev:api": "npm --workspace @lab06/api run dev",
-    "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "eslint .",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:e2e": "playwright test",
-    "mcp": "npm --workspace @lab06/mcp-audit-server run start",
-    "qa-agent": "npm --workspace @lab06/mcp-audit-server run build && npm --workspace @lab06/qa-agent run start"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.39.0",
-    "@playwright/test": "^1.57.0",
-    "@playwright/mcp": "^0.0.87",
-    "chrome-devtools-mcp": "^1.16.0",
-    "concurrently": "^9.2.1",
-    "eslint": "^9.39.0",
-    "globals": "^16.5.0",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.48.0",
-    "vitest": "^4.0.15"
-  }
+﻿{
+    "name":  "lab06-agentic-webdev",
+    "private":  true,
+    "type":  "module",
+    "engines":  {
+                    "node":  "\u003e=22.12"
+                },
+    "workspaces":  [
+                       "Exercise00/web",
+                       "Exercise00/api",
+                       "Exercise01/web",
+                       "Exercise01/api",
+                       "Exercise02/web",
+                       "Exercise02/api",
+                       "Exercise02/mcp-audit-server",
+                       "Exercise02/qa-agent",
+                       "Exercise03/web",
+                       "Exercise03/api"
+                   ],
+    "scripts":  {
+                    "dev":  "npm run dev:ex00",
+                    "dev:ex00":  "concurrently -k -n web,api -c cyan,green \"npm:dev:ex00:web\" \"npm:dev:ex00:api\"",
+                    "dev:ex01":  "concurrently -k -n web,api -c cyan,green \"npm:dev:ex01:web\" \"npm:dev:ex01:api\"",
+                    "dev:ex02":  "concurrently -k -n web,api -c cyan,green \"npm:dev:ex02:web\" \"npm:dev:ex02:api\"",
+                    "dev:ex03":  "concurrently -k -n web,api -c cyan,green \"npm:dev:ex03:web\" \"npm:dev:ex03:api\"",
+                    "dev:all":  "concurrently -k -n ex00,ex01,ex02,ex03 \"npm:dev:ex00\" \"npm:dev:ex01\" \"npm:dev:ex02\" \"npm:dev:ex03\"",
+                    "dev:ex00:web":  "npm --workspace @lab06/web run dev",
+                    "dev:ex00:api":  "npm --workspace @lab06/exercise00-api run dev",
+                    "dev:ex01:web":  "npm --workspace @lab06/exercise01-web run dev",
+                    "dev:ex01:api":  "npm --workspace @lab06/api run dev",
+                    "dev:ex02:web":  "npm --workspace @lab06/exercise02-web run dev",
+                    "dev:ex02:api":  "npm --workspace @lab06/exercise02-api run dev",
+                    "dev:ex03:web":  "npm --workspace @lab06/exercise03-web run dev",
+                    "dev:ex03:api":  "npm --workspace @lab06/exercise03-api run dev",
+                    "build":  "npm run build --workspaces --if-present",
+                    "typecheck":  "npm run typecheck --workspaces --if-present",
+                    "lint":  "eslint .",
+                    "test":  "vitest run",
+                    "test:watch":  "vitest",
+                    "test:e2e":  "playwright test",
+                    "mcp":  "npm --workspace @lab06/mcp-audit-server run start",
+                    "qa-agent":  "npm --workspace @lab06/mcp-audit-server run build \u0026\u0026 npm --workspace @lab06/qa-agent run start",
+                    "dev:web":  "npm run dev:ex00:web",
+                    "dev:api":  "npm run dev:ex00:api"
+                },
+    "devDependencies":  {
+                            "@eslint/js":  "^9.39.0",
+                            "@playwright/test":  "^1.57.0",
+                            "@playwright/mcp":  "^0.0.87",
+                            "chrome-devtools-mcp":  "^1.16.0",
+                            "concurrently":  "^9.2.1",
+                            "eslint":  "^9.39.0",
+                            "globals":  "^16.5.0",
+                            "typescript":  "^5.9.3",
+                            "typescript-eslint":  "^8.48.0",
+                            "vitest":  "^4.0.15"
+                        }
 }

@@ -44,3 +44,10 @@ Exercise 0.1 establishes the type, auth, and form foundations; Exercise 0.2 appl
 - Upload forms use native `FormData`; lists use stable keys.
 - A delta event adds a new post exactly once, and Pusher resources are cleaned up on unmount.
 - No console errors or warnings remain from the legacy issues in this scope.
+
+## Independent website extension
+
+- Frontend: `Exercise00/web`. Backend: `Exercise00/api`.
+- Run both: `npm run dev:ex00` from the repository root.
+- MongoDB database: `lab06_exercise00`. Live persistence awaits owner credentials.
+- Implementation is built and the local browser flow was exercised. See `REPORT.md` for evidence and credential-dependent limits.
