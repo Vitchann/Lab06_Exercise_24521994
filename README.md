@@ -11,7 +11,7 @@ An educational React 19 + TypeScript application, Express media API, Custom MCP 
 npm ci
 npm run dev
 ```
-The web application runs on Vite's local port and the API on port 4000. Without credentials, the UI uses clearly labeled demo mode and the API remains available for health checks and in-memory demo feed operations.
+The web application runs on Vite's local port and the API on port 4000. Without credentials, the UI uses clearly labeled demo mode; the API still serves its demo feed and health status. Mutations that need authentication or persistent storage explain which service must be configured.
 
 ## Verification
 ```bash
@@ -26,6 +26,6 @@ npm run build
 - [Environment setup](Exercise03/docs/ENV_SETUP.md)
 - [Deployment preparation](Exercise03/docs/DEPLOYMENT.md)
 - [Skills and interview readiness](Exercise03/docs/CAREER_READINESS.md)
-- [AI failure audit](AI_FAILURE_AUDIT.md)
+- [AI failure audit](Exercise03/AI_FAILURE_AUDIT.md)
 
 See [AGENTS.md](AGENTS.md) for repository constraints. Real service integrations require credentials listed in the environment guide; no credentials are stored here.
