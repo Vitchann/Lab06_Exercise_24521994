@@ -43,3 +43,10 @@ Define tool schemas and transport first; verify the MCP server independently; th
 - Stdio stdout contains no logs; if HTTP is used, Origin is restricted and the listener binds to localhost.
 - The agent stops within the step limit; no files change without explicit approval.
 - Playwright snapshots and WCAG checks run against the target feed; DevTools metrics are captured when configured.
+
+## Independent website extension
+
+- Frontend: `Exercise02/web`. Backend: `Exercise02/api`.
+- Run both: `npm run dev:ex02` from the repository root.
+- MongoDB database: `lab06_exercise02`. Live persistence awaits owner credentials.
+- Implementation is built and the local browser flow was exercised. See `REPORT.md` for evidence and credential-dependent limits.
