@@ -42,3 +42,10 @@ Exercise 3 includes Exercise 3.1 (AGENTS.md and verification CI gates) and Exerc
 - Pull requests run typecheck, lint, unit, and E2E gates; repository settings block merging when required checks fail.
 - The Exercise 3.2 skills matrix links to concrete repository evidence and distinguishes implemented work from market claims in the PDF.
 - The AI failure audit records only real events and includes verification evidence.
+
+## Independent website extension
+
+- Frontend: `Exercise03/web`. Backend: `Exercise03/api`.
+- Run both: `npm run dev:ex03` from the repository root.
+- MongoDB database: `lab06_exercise03`. Live persistence awaits owner credentials.
+- Implementation is built and the local browser flow was exercised. See `REPORT.md` for evidence and credential-dependent limits.
