@@ -56,4 +56,4 @@ All captures are separate screenshots of the running frontend. See the environme
 
 The existing root Vercel configuration describes the original frontend/API deployment. Four separate Vercel projects require per-exercise configuration; see [deployment guide](Exercise03/docs/DEPLOYMENT.md). MCP tools and workspace scans run locally.
 
-The Mongoose 8 MongoDB driver has two critical dependency findings. See [security audit](Exercise03/SECURITY_AUDIT.md) before production deployment. No remote push or external deployment has been performed.
+The Mongoose 8 MongoDB driver has two critical dependency findings. See [security audit](Exercise03/SECURITY_AUDIT.md) before production deployment. No external deployment has been performed.
