@@ -80,12 +80,12 @@ function proposePatchTool() {
 
 function applyPatchTool(): ToolSet['applyPatch'] {
   return tool({
-    description: 'Apply a complete reviewed source-file replacement after an explicit human approval. Restricted to apps/web/src and guarded by a SHA-256 compare-and-swap.',
+    description: 'Apply a complete reviewed source-file replacement after an explicit human approval. Restricted to Exercise00/web/src and guarded by a SHA-256 compare-and-swap.',
     inputSchema: ApplyPatchInput,
     needsApproval: true,
     execute: async ({ filePath, expectedSha256, replacementContent }) => {
       const target = path.resolve(root, filePath);
-      const allowedRoot = path.resolve(root, 'apps/web/src') + path.sep;
+      const allowedRoot = path.resolve(root, 'Exercise00/web/src') + path.sep;
       if (!target.startsWith(allowedRoot) || !/\.(?:tsx|ts|css)$/.test(target)) throw new Error('Patch target must be a TS/TSX/CSS file inside Exercise00/web/src.');
       const resolvedTarget = await realpath(target);
       if (!resolvedTarget.startsWith(allowedRoot)) throw new Error('Patch target resolves outside Exercise00/web/src.');
