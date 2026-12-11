@@ -40,3 +40,10 @@ Lab 6 Exercise 1 covers Exercise 1.1 (storage architecture) and Exercise 1.2 (Ex
 - Files over 5 MB or disallowed MIME types are rejected with HTTP 400; missing tokens are rejected with HTTP 401.
 - Check successful uploads, expired URLs, mismatched Content-Type, storage errors, and newest-first queries by `createdAt`.
 - Confirm the client bundle contains no storage secrets and no GridFS dependencies or dead Heroku URLs remain.
+
+## Independent website extension
+
+- Frontend: `Exercise01/web`. Backend: `Exercise01/api`.
+- Run both: `npm run dev:ex01` from the repository root.
+- MongoDB database: `lab06_exercise01`. Live persistence awaits owner credentials.
+- Implementation is built and the local browser flow was exercised. See `REPORT.md` for evidence and credential-dependent limits.

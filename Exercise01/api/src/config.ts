@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(4000),
-  WEB_ORIGIN: z.string().default('http://127.0.0.1:5173').superRefine((value, context) => {
+  PORT: z.coerce.number().int().positive().default(4100),
+  WEB_ORIGIN: z.string().default('http://127.0.0.1:5173,http://127.0.0.1:5181').superRefine((value, context) => {
     for (const origin of value.split(',').map((item) => item.trim())) {
       if (!z.string().url().safeParse(origin).success) context.addIssue({ code: 'custom', message: `Invalid WEB_ORIGIN entry: ${origin}` });
     }
